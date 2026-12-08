@@ -1,6 +1,6 @@
 <script>
 	import { useStoreon } from '@storeon/svelte'
-	import { page } from '$app/stores'
+	import { page } from '$app/state'
 	import { goto } from '$app/navigation'
 	import { resolve } from '$app/paths'
 	import { isThemeToggleChecked } from '$lib/utils/helpers'
@@ -11,8 +11,8 @@
 	let inverted = $derived(isThemeToggleChecked($app.theme))
 
 	$effect(() => {
-		if ($page.params.index && $index.selected !== $page.params.index) {
-			dispatch('elasticsearch/index/select', $page.params.index)
+		if (page.params.index && $index.selected !== page.params.index) {
+			dispatch('elasticsearch/index/select', page.params.index)
 		}
 	})
 
@@ -37,14 +37,14 @@
 		<IndexSelector
 			allowClear={false}
 			containerStyle="display:inline-block;min-width:400px;"
-			currentlySelected={$page.params.index}
+			currentlySelected={page.params.index}
 			isDisabled={$index.loading}
 			onSelect={e => {
 				const name = e.detail.value
 				// Select new index in store and navigate to it, keeping current tab if possible
 				dispatch('elasticsearch/index/select', name)
 				// Extract the current tab from the URL, or default to overview
-				const currentPathSegments = $page.url.pathname.split('/')
+				const currentPathSegments = page.url.pathname.split('/')
 				const currentTab = currentPathSegments[3] || 'overview'
 				goto(resolve(`/index/${encodeURIComponent(name)}/${currentTab}`))
 			}}
@@ -64,18 +64,18 @@
 	</div>
 </div>
 
-{#if $page.params.index}
+{#if page.params.index}
 	<div class="ui grid">
 		<div class="two wide column">
 			<div class="ui vertical fluid pointing menu" class:inverted>
 				{#each tabs as tab (tab.slug)}
 					<a
 						class="item"
-						class:active={$page.url.pathname.includes(
-							`/index/${$page.params.index}/${tab.slug}`
+						class:active={page.url.pathname.includes(
+							`/index/${page.params.index}/${tab.slug}`
 						)}
 						href={resolve(
-							`/index/${encodeURIComponent($page.params.index)}/${tab.slug}`
+							`/index/${encodeURIComponent(page.params.index)}/${tab.slug}`
 						)}
 					>
 						{tab.name}

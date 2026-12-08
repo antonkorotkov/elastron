@@ -1,7 +1,7 @@
 <script>
 	import { getContext } from 'svelte'
 	import { useStoreon } from '@storeon/svelte'
-	import { page } from '$app/stores'
+	import { page } from '$app/state'
 	import { resolve } from '$app/paths'
 	import { contrastTextColor } from '../utils/helpers'
 	import { openSettingsDialog } from '../components/modal/SettingsDialog/openSettings.js'
@@ -47,7 +47,7 @@
 
 	let version = $derived($server?.version || false)
 	let reachable = $derived(Boolean($server?.reachable))
-	let pathname = $derived($page.url.pathname)
+	let pathname = $derived(page.url.pathname)
 </script>
 
 <header ondblclick={onHeaderDblClick} role="navigation">

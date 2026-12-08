@@ -6,7 +6,7 @@ import AssistantDrawer from './AssistantDrawer.svelte'
 import SettingsDialog from '../../components/modal/SettingsDialog/SettingsDialog.svelte'
 import { app } from '../../store/app.js'
 import { connection } from '../../store/connection.js'
-import { server } from '../../store/server.js'
+import { server } from '../../store/serverInfo.js'
 import { aiSettings } from '../../store/aiSettings.js'
 import { assistant } from '../../store/assistant.js'
 import { search } from '../../store/search.js'
@@ -15,7 +15,7 @@ import { notifications } from '../../store/notifications.js'
 import { analytics } from '../../store/analytics.js'
 
 // Analytics is switched on for this test: a measurement ID and a gtag global.
-vi.mock('$env/static/public', () => ({ PUBLIC_GA_ID: 'G-TEST' }))
+vi.mock('$app/env/public', () => ({ PUBLIC_GA_ID: 'G-TEST' }))
 
 const holder = vi.hoisted(() => ({ store: null }))
 

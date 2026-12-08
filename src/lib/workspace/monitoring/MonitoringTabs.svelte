@@ -1,5 +1,5 @@
 <script>
-	import { page } from '$app/stores'
+	import { page } from '$app/state'
 	import { useStoreon } from '@storeon/svelte'
 	import { isThemeToggleChecked } from '$lib/utils/helpers'
 	import { resolve } from '$app/paths'
@@ -13,14 +13,14 @@
 	<a
 		href={resolve('/monitoring/overview')}
 		class="item"
-		class:active={$page.url.pathname === '/monitoring/overview'}
+		class:active={page.url.pathname === '/monitoring/overview'}
 	>
 		Overview
 	</a>
 	<a
 		href={resolve('/monitoring/nodes')}
 		class="item"
-		class:active={$page.url.pathname === '/monitoring/nodes'}
+		class:active={page.url.pathname === '/monitoring/nodes'}
 	>
 		Nodes
 	</a>

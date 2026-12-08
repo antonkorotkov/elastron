@@ -1,12 +1,11 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/svelte';
-import { readable, writable } from 'svelte/store';
+import { writable } from 'svelte/store';
 import MonitoringTabs from './MonitoringTabs.svelte';
 
-// Mock SvelteKit stores
-vi.mock('$app/stores', () => ({
-	page: readable({ url: { pathname: '/monitoring/overview' } })
+vi.mock('$app/state', () => ({
+	page: { url: { pathname: '/monitoring/overview' } }
 }));
 
 // Mock SvelteKit paths

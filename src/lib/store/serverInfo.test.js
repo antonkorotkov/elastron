@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { createStoreon } from 'storeon';
-import { server } from './server';
+import { server } from './serverInfo';
 
 describe('server store module', () => {
 	let store;

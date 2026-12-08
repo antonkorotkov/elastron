@@ -2,7 +2,7 @@ import { createStoreon } from 'storeon'
 import { storeonDevtools } from 'storeon/devtools'
 
 import { app } from './app'
-import { server } from './server'
+import { server } from './serverInfo'
 import { connection } from './connection'
 import { notifications } from './notifications'
 import { search } from './search'

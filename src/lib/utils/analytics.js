@@ -1,4 +1,4 @@
-import { PUBLIC_GA_ID } from '$env/static/public'
+import { PUBLIC_GA_ID } from '$app/env/public'
 
 /**
  * The only place that talks to Google Analytics. Every export is a no-op

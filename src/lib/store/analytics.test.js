@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { createStoreon } from 'storeon';
 import { createAnalytics } from './analytics';
 
-vi.mock('$env/static/public', () => ({ PUBLIC_GA_ID: 'G-TEST' }));
+vi.mock('$app/env/public', () => ({ PUBLIC_GA_ID: 'G-TEST' }));
 
 describe('analytics store module', () => {
 	let store;

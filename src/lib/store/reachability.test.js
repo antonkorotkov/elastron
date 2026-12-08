@@ -3,7 +3,7 @@ import { createStoreon } from 'storeon';
 import API from '../api/elasticsearch';
 import { app } from './app';
 import { connection } from './connection';
-import { server } from './server';
+import { server } from './serverInfo';
 import { notifications } from './notifications';
 import { indices } from './elasticsearch/indices';
 import { shards } from './elasticsearch/shards';
