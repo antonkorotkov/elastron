@@ -147,9 +147,9 @@
     "wait-on": "^9.5.1"
   },
   "resolutions": {
-    "svelte-eslint-parser": "^1.6.0",
-    "node-abi": "^4.33.0",
-    "nan": "^2.28.0"
+    "svelte-eslint-parser": "^1.13.0",
+    "node-abi": "^4.43.0",
+    "nan": "^2.30.0"
   },
   "prettier": {
     "trailingComma": "es5",
