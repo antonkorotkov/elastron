@@ -198,7 +198,7 @@ describe('history sent to OpenAI reasoning models', () => {
 		])
 		expect(input.some(item => item.type === 'item_reference')).toBe(false)
 		expect(JSON.stringify(input)).not.toMatch(/msg_1|rs_1/)
-		expect(input).toContainEqual({ role: 'assistant', content: [{ type: 'output_text', text: 'There are 3.' }] })
+		expect(input).toContainEqual({ role: 'assistant', content: 'There are 3.' })
 	})
 
 	it('keeps the current turn reasoning with its tool call when continuing after an approval', async () => {

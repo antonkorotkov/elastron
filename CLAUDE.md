@@ -51,9 +51,13 @@ IPC is intentionally minimal (window management, persisted store, updates). Do n
 
 - Vitest + jsdom + `@testing-library/svelte`. Convention: `*.test.js` for plain JS (node env), `*.svelte.test.js` for component tests (jsdom, matched by `environmentMatchGlobs` in `vite.config.js`). Store modules are unit-tested next to their source (`src/lib/store/*.test.js`).
 
-### SvelteKit aliases
+### SvelteKit 3 config
 
-`svelte.config.js` defines `$store`, `$components`, `$utils`, `$api` aliases — but they point to `src/store`, `src/components`, etc. (no `lib/` prefix). The actual code lives in `src/lib/...`, so most imports use relative paths or `$lib/...`. Double-check before using the aliases.
+- There is no `svelte.config.js` (SvelteKit 3 refuses to start if one exists). Adapter, preprocess and aliases are passed to `sveltekit({...})` in `vite.config.js`.
+- `$lib` is kept via the deprecated `alias` option; new code may use relative paths or `$lib/...`.
+- Any file named `*server.*` (e.g. `foo/server.js`) or under a `server/` directory is server-only and cannot be imported from client code. Name client modules accordingly (hence `store/serverInfo.js`).
+- `$app/stores` is removed (throws at render time, not build time): use `page` from `$app/state` (`page.url`, not `$page.url`). Use `$app/env` instead of the deprecated `$app/environment`.
+- Env vars must be declared in `src/env.js` (`defineEnvVars`) and imported from `$app/env/public` / `$app/env/private`.
 
 ## Code style
 

@@ -7,11 +7,9 @@ import Header from './Header.svelte';
 const stores = vi.hoisted(() => ({ connection: null, server: null, assistant: null, open: null, dispatch: null }));
 
 // Mock SvelteKit modules
-vi.mock('$app/stores', () => {
-	const { writable } = require('svelte/store');
-	const pageStore = writable({ url: new URL('http://localhost/dashboard/indices') });
-	return { page: pageStore };
-});
+vi.mock('$app/state', () => ({
+	page: { url: new URL('http://localhost/dashboard/indices') }
+}));
 
 vi.mock('$app/paths', () => ({
 	resolve: (path) => path,

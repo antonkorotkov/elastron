@@ -1,7 +1,7 @@
 <script>
 	import { provideStoreon, useStoreon } from '@storeon/svelte'
 	import { afterNavigate } from '$app/navigation'
-	import { PUBLIC_GA_ID } from '$env/static/public'
+	import { PUBLIC_GA_ID } from '$app/env/public'
 	import pkg from '../../package.json'
 	import { trackPageView, setUserProperties, pageViewPath } from '$lib/utils/analytics'
 
@@ -29,7 +29,7 @@
 	)
 
 	import { onMount } from 'svelte'
-	import { browser } from '$app/environment'
+	import { browser } from '$app/env'
 	import { getStorage } from '$lib/utils/storage.js'
 	import { initialConnection } from '$lib/store/connection.js'
 	import { flushPlaygroundDraft } from '$lib/store/playground.js'
