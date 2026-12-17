@@ -8,7 +8,7 @@ import {
 	pageViewPath,
 } from './analytics';
 
-vi.mock('$env/static/public', () => ({ PUBLIC_GA_ID: 'G-TEST' }));
+vi.mock('$app/env/public', () => ({ PUBLIC_GA_ID: 'G-TEST' }));
 
 describe('analytics wrapper', () => {
 	describe('createAnalytics', () => {

@@ -4,11 +4,9 @@ import { render, screen } from '@testing-library/svelte';
 import DashboardTabs from './DashboardTabs.svelte';
 
 // Mock SvelteKit modules
-vi.mock('$app/stores', () => {
-	const { writable } = require('svelte/store');
-	const pageStore = writable({ url: new URL('http://localhost/dashboard/indices') });
-	return { page: pageStore };
-});
+vi.mock('$app/state', () => ({
+	page: { url: new URL('http://localhost/dashboard/indices') }
+}));
 
 vi.mock('$app/paths', () => ({
 	resolve: (path) => path,

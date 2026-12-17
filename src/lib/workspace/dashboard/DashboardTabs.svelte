@@ -1,5 +1,5 @@
 <script>
-	import { page } from '$app/stores'
+	import { page } from '$app/state'
 	import { useStoreon } from '@storeon/svelte'
 	import { isThemeToggleChecked } from '$lib/utils/helpers'
 	import { resolve } from '$app/paths'
@@ -9,20 +9,20 @@
 </script>
 
 <div class="ui pointing secondary menu" class:inverted>
-	<a href={resolve('/dashboard/indices')} class="item" class:active={$page.url.pathname === '/dashboard/indices'}>
+	<a href={resolve('/dashboard/indices')} class="item" class:active={page.url.pathname === '/dashboard/indices'}>
 		Indices
 	</a>
 	<a
 		href={resolve('/dashboard/shards')}
 		class="item"
-		class:active={$page.url.pathname === '/dashboard/shards'}
+		class:active={page.url.pathname === '/dashboard/shards'}
 	>
 		Shards
 	</a>
 	<a
 		href={resolve('/dashboard/allocation')}
 		class="item"
-		class:active={$page.url.pathname === '/dashboard/allocation'}
+		class:active={page.url.pathname === '/dashboard/allocation'}
 	>
 		Allocation
 	</a>

@@ -32,7 +32,7 @@ Elastron follows a hybrid SvelteKit + Electron architecture:
     -   **State**: Managed via Storeon `src/lib/store`.
 
 ## Key Directories
-- **`/`**: Root configuration (`package.json`, `vite.config.js`, `svelte.config.js`).
+- **`/`**: Root configuration (`package.json`, `vite.config.js` — SvelteKit 3 config is passed to `sveltekit({...})` there; there is no `svelte.config.js`).
 - **`/src`**: SvelteKit source code.
     - **`routes`**: Pages and API endpoints (`+page.svelte`, `+server.js`).
     - **`lib`**: Shared code.

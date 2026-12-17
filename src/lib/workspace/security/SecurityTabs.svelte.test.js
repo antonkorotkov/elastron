@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/svelte';
-import { readable, writable } from 'svelte/store';
+import { writable } from 'svelte/store';
 import SecurityTabs from './SecurityTabs.svelte';
 
-vi.mock('$app/stores', () => ({
-	page: readable({ url: { pathname: '/security/role-mappings' } }),
+vi.mock('$app/state', () => ({
+	page: { url: { pathname: '/security/role-mappings' } },
 }));
 
 vi.mock('$app/paths', () => ({
